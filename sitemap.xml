@@ -282,27 +282,27 @@
   </url>
   <url>
     <loc>https://www.waiagent.win/model-gemini-38-flash.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.waiagent.win/model-deepseek-v41-flash.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.waiagent.win/model-deepseek-v4-pro.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.waiagent.win/compare-gemini-38-flash-vs-deepseek-v41-flash.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.waiagent.win/model-pricing.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -394,5 +394,20 @@
     <loc>https://www.waiagent.win/compare-claude-haiku-55-vs-gemini-38-flash.html</loc>
     <lastmod>2026-11-26</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.waiagent.win/article-gemini-4-carbon-december-2026-pricing.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.waiagent.win/article-gpt-6-luna-vs-claude-haiku-55-routing.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.waiagent.win/article-claude-fable-52-vs-gpt-62-astra-agents.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>

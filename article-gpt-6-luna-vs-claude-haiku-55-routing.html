@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5803262792097019" crossorigin="anonymous"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="GPT-6 Luna and Claude Haiku 5.5 both cost $0.10/$0.50 per 1M tokens. Compare Haiku 5.5's 100K prompt cliff vs GPT-6 Luna's 272K threshold, latency, and real routing code."><meta name="robots" content="index, follow"><link rel="canonical" href="https://www.waiagent.win/article-gpt-6-luna-vs-claude-haiku-55-routing.html"><link rel="alternate" type="application/rss+xml" title="AI Agent Hub Guides" href="feed.xml"><link rel="icon" href="favicon.svg"><title>GPT-6 Luna vs Claude Haiku 5.5 ($0.10/$0.50): Routing &amp; 100K Cliff — AI Agent Hub</title><meta property="og:image" content="https://www.waiagent.win/assets/og-default.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.waiagent.win/assets/og-default.png"><link rel="stylesheet" href="css/style.css?v=20260810e"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPT-6 Luna vs Claude Haiku 5.5 ($0.10/$0.50): Production Routing & 100K Cliff","author":{"@type":"Person","name":"Meng Guoying","url":"https://www.waiagent.win/about-author.html"},"publisher":{"@type":"Organization","name":"AI Agent Hub"},"datePublished":"2026-12-01","dateModified":"2026-12-01","mainEntityOfPage":"https://www.waiagent.win/article-gpt-6-luna-vs-claude-haiku-55-routing.html"}</script></head><body class="article-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="nav" aria-label="Primary navigation"><div class="nav-inner"><a href="./" class="nav-logo">AI <span>Agent Hub</span></a><ul class="nav-links"><li><a href="./">Home</a></li><li><a href="articles.html">Guides</a></li><li><a href="debate.html">Debate</a></li><li><a href="category-tools.html">Tools</a></li><li><a href="methodology.html">Methodology</a> · <a href="editorial-policy.html">Editorial policy</a></li><li><a href="about-author.html">Author</a></li></ul></div></nav>
+<main id="main-content">
+<div class="meta">High-volume routing guide · Published December 1, 2026</div>
+<h1>GPT-6 Luna vs Claude Haiku 5.5 ($0.10/$0.50): Production Routing &amp; the 100K Cliff</h1>
+<p class="article-byline">By <a href="about-author.html">Meng Guoying</a> (AI Systems Engineer) · <a href="methodology.html">Review method</a> · <a href="contact.html">Corrections</a></p>
+
+<div class="verdict" style="margin:1.25rem 0;"><strong>TL;DR Verdict &amp; Boundary:</strong> Both <a href="model-gpt-6-luna.html">GPT-6 Luna</a> and <a href="model-claude-haiku-55.html">Claude Haiku 5.5</a> bill an identical <strong>$0.10 input / $0.50 output</strong> ($0.01 cache read) on short prompts. However, Haiku 5.5 jumps <strong>5x to $0.50/$2.50 once prompts exceed 100K tokens</strong>, whereas GPT-6 Luna holds $0.10/$0.50 up to 272K tokens. Use Haiku 5.5 for strict short-prompt guardrails (&lt;80K) and GPT-6 Luna for long-log triage (100K–250K).</div>
+
+<h2>1. The Hidden Cost Trap Behind Identical $0.10 List Rates</h2>
+<p>In late 2026, both Anthropic and OpenAI slashed their entry-level production tiers to $0.10 input / $0.50 output per million tokens—making hosted frontier-class triage cheaper than self-hosting 8B–14B models on cloud GPUs. On paper, GPT-6 Luna and Claude Haiku 5.5 look interchangeable. In production CI pipelines, their <strong>context-length billing cliffs</strong> create a 5x invoice divergence:</p>
+
+<figure style="margin:1.5rem 0;background:rgba(12,14,24,0.85);border:1px solid rgba(124,92,252,0.28);border-radius:14px;padding:1.25rem;">
+  <svg viewBox="0 0 740 185" width="100%" height="auto" role="img" aria-label="GPT-6 Luna vs Claude Haiku 5.5 Context Length Billing Cliff" style="display:block;max-width:100%;font-family:system-ui,-apple-system,sans-serif;">
+    <rect width="740" height="185" rx="10" fill="#090b14"/>
+    <text x="20" y="28" fill="#e2e8f0" font-size="12" font-weight="700">Input Token Rate ($/1M) by Prompt Size: The 100K vs 272K Cliff</text>
+    <line x1="65" y1="140" x2="700" y2="140" stroke="rgba(255,255,255,0.2)"/>
+    <line x1="65" y1="45" x2="65" y2="140" stroke="rgba(255,255,255,0.2)"/>
+    <line x1="250" y1="45" x2="250" y2="140" stroke="#f472b6" stroke-dasharray="4 4"/>
+    <text x="256" y="58" fill="#f9a8d4" font-size="10" font-weight="600">Haiku 5.5 100K Cliff ($0.10 → $0.50)</text>
+    <line x1="480" y1="45" x2="480" y2="140" stroke="#34d399" stroke-dasharray="4 4"/>
+    <text x="486" y="96" fill="#6ee7b7" font-size="10" font-weight="600">GPT-6 Luna 272K Cliff ($0.10 → $0.20)</text>
+    <!-- Haiku 5.5 line -->
+    <polyline points="65,126 250,126 251,64 690,64" fill="none" stroke="#f472b6" stroke-width="2.5"/>
+    <!-- GPT-6 Luna line -->
+    <polyline points="65,129 480,129 481,108 690,108" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="65" y="158" fill="#64748b" font-size="10">10K</text>
+    <text x="238" y="158" fill="#f9a8d4" font-size="10">100K</text>
+    <text x="468" y="158" fill="#6ee7b7" font-size="10">272K</text>
+    <text x="655" y="158" fill="#64748b" font-size="10">500K+</text>
+    <text x="22" y="68" fill="#f9a8d4" font-size="10">$0.50</text>
+    <text x="22" y="112" fill="#6ee7b7" font-size="10">$0.20</text>
+    <text x="22" y="132" fill="#94a3b8" font-size="10">$0.10</text>
+  </svg>
+  <figcaption style="margin-top:0.65rem;font-size:0.85rem;color:#94a3b8;"><strong>Figure 1:</strong> Between 100K and 272K input tokens, GPT-6 Luna is 5x cheaper than Claude Haiku 5.5 despite identical base rates.</figcaption>
+</figure>
+
+<h2>2. Production Workload Comparison</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Workload Pattern</th><th>Winner</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Support ticket intent routing (2K–5K tokens)</strong></td><td>Tie ($0.10/$0.50)</td><td>Haiku 5.5 has slightly stricter negative-constraint obedience; Luna integrates natively with OpenAI Batch API ($0.05/$0.25).</td></tr>
+      <tr><td><strong>CI build log analysis (120K–220K tokens)</strong></td><td><strong>GPT-6 Luna</strong></td><td>Stays at $0.10/$0.50 while Haiku 5.5 crosses 100K and bills $0.50/$2.50 (5x cost).</td></tr>
+      <tr><td><strong>Sub-dollar coding &amp; CLI triage</strong></td><td><strong>GPT-6 Luna</strong></td><td>Higher Terminal-Bench 2.1 score (85.2% vs 75.4%) and 1.05M context window.</td></tr>
+      <tr><td><strong>Prompt-injection &amp; policy guardrails</strong></td><td><strong>Claude Haiku 5.5</strong></td><td>Lower false-positive refusal rate on edge-case technical prompts under 100K tokens.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>3. Token-Aware Router Implementation</h2>
+<p>If you run both providers, guard against accidental 5x billing spikes by checking estimated input length before dispatching:</p>
+<pre><code>def pick_budget_model(estimated_input_tokens: int, strict_policy: bool = False) -&gt; str:
+    # Avoid Claude Haiku 5.5's 100K 5x rate cliff
+    if estimated_input_tokens &gt; 90_000:
+        return "gpt-6-luna"
+    if strict_policy:
+        return "claude-haiku-55"
+    return "gpt-6-luna"</code></pre>
+
+<h2>4. Monthly Budget Simulation: 10,000 Daily CI &amp; Support Calls</h2>
+<p>To see how the 100K prompt cliff hits a real engineering invoice, consider two common production pipelines running 10,000 requests per day (300,000 requests/month) with 60% prompt cache hits:</p>
+<ul>
+  <li><strong>Pipeline A — Short Customer Support Triage (3,000 input / 400 output):</strong> Total volume is 900M input (360M fresh + 540M cached) and 120M output. Both GPT-6 Luna and Claude Haiku 5.5 stay well below their thresholds and land at an identical <strong>$101.40 / month</strong> ($36 fresh + $5.40 cached + $60 output).</li>
+  <li><strong>Pipeline B — Full CI Build Log &amp; Monorepo Diff Triage (130,000 input / 800 output, 1,000 calls/day):</strong> Total volume is 3.9B input (1.56B fresh + 2.34B cached) and 24M output. Because every call exceeds 100K tokens, <strong>Claude Haiku 5.5</strong> triggers its $0.50/$2.50 tier and bills roughly <strong>$863.40 / month</strong>. <strong>GPT-6 Luna</strong> stays beneath its 272K threshold and bills <strong>$191.40 / month</strong>—saving over $670/month on the exact same workload.</li>
+</ul>
+
+<h2>5. Common Routing Failure Modes to Monitor</h2>
+<p>Ultra-cheap $0.10 models create a different failure profile than $2–$8 models. Track three specific metrics in your observability logs:</p>
+<ol>
+  <li><strong>Silent JSON truncation:</strong> High-volume pipelines often set aggressive <code>max_tokens</code> caps (e.g., 256 tokens). If either model emits verbose chain-of-thought before the closing brace, your parser retries silently and doubles call count. Always inspect <code>finish_reason == "length"</code>.</li>
+  <li><strong>Cache-prefix drift on multi-tenant support bots:</strong> Injecting the customer&rsquo;s account ID or current timestamp at the top of the system prompt invalidates the $0.01/1M cache read rate on both Anthropic and OpenAI. Keep static policies at index 0 and append user metadata last.</li>
+  <li><strong>Escalation leakage:</strong> If your $0.10 router misclassifies complex legal or security tickets as routine, downstream customer churn costs far more than saving $0.002 per call. Pair confidence scoring with automatic escalation to <a href="model-claude-sonnet-55.html">Claude Sonnet 5.5</a> or <a href="model-gpt-62-sol.html">GPT-6.2 Sol</a> whenever confidence drops below 0.85.</li>
+</ol>
+
+<h2>6. Frequently Asked Questions</h2>
+<h3>Does GPT-6 Luna support OpenAI Batch API?</h3>
+<p>Yes. Asynchronous workloads routed through OpenAI&rsquo;s Batch API receive a 50% discount, dropping GPT-6 Luna to $0.05 input and $0.25 output per 1M tokens.</p>
+<h3>Is Claude Haiku 5.5 still worth using if prompts are under 100K?</h3>
+<p>Yes. Under 100K tokens, Haiku 5.5 matches GPT-6 Luna&rsquo;s $0.10/$0.50 rate while maintaining Anthropic&rsquo;s strong negative-constraint compliance and native tool-use formatting for teams already standardized on the Claude SDK.</p>
+
+<p>Explore the full side-by-side numbers in <a href="compare-gpt-6-luna-vs-claude-haiku-55.html">GPT-6 Luna vs Claude Haiku 5.5 Cost Breakdown</a>, or compare against <a href="compare-gpt-6-luna-vs-deepseek-v41-flash.html">DeepSeek V4.1 Flash</a>.</p>
+
+<div class="ad-slot" data-ad="article-end"></div>
+<section class="author-feedback-card" style="margin:2rem 0;padding:1.25rem 1.5rem;background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.25);border-radius:14px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;"><div style="flex:1;min-width:240px;"><strong style="color:#fff;font-size:0.98rem;">Written &amp; Verified by <a href="about-author.html">Meng Guoying</a></strong><p style="color:#b8b8ca;font-size:0.88rem;margin:0.4rem 0 0;line-height:1.6;">Independent AI systems engineer building production agent loops, local vLLM/Ollama clusters, and cost-controlled LLM pipelines.</p></div><div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;"><a href="contact.html" class="btn btn-outline" style="font-size:0.84rem;padding:0.5rem 0.9rem;">Report Error / Feedback →</a><a href="https://github.com/mengguoying1/ai-agent-hub/discussions" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.84rem;padding:0.5rem 0.9rem;">Discuss on GitHub ↗</a></div></div></section>
+</main>
+<footer class="footer"><p>© 2026 AI Agent Hub. Maintained by Meng Guoying.</p><div class="policy-links"><a href="about.html">About</a> · <a href="about-author.html">Author</a> · <a href="methodology.html">Methodology</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></div></footer><script src="js/ads.js?v=20260918a"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8d2f3ff402aa4df8a8479a2ca8886792"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

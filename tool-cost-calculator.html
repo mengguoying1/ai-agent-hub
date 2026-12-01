@@ -4,7 +4,7 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <nav class="nav" aria-label="Primary navigation"><div class="nav-inner"><a href="./" class="nav-logo">AI <span>Agent Hub</span></a><ul class="nav-links"><li><a href="./">Home</a></li><li><a href="articles.html">Guides</a></li><li><a href="debate.html">Debate</a></li><li><a href="category-tools.html">Tools</a></li><li><a href="methodology.html">Methodology</a> · <a href="editorial-policy.html">Editorial policy</a></li><li><a href="about-author.html">Author</a></li></ul></div></nav>
 <main id="main-content" style="max-width:1050px;margin:0 auto;padding:3rem 1.5rem 5rem"><div class="breadcrumb"><a href="./">Home</a> &gt; <a href="category-tools.html">Tools</a> &gt; Cost calculator</div><h1>AI API Cost Calculator</h1><p class="section-desc">Estimate workload cost using the current source-linked model catalog. Change every material assumption below; this is not a provider bill or subscription quote.</p>
-<div class="notice" id="dataNotice"><strong>Data snapshot:</strong> November 2026 · 12 models. Each rate is linked from the <a href="./#models">verified catalog</a>.</div>
+<div class="notice" id="dataNotice"><strong>Data snapshot:</strong> December 1, 2026 · 14 models. Each rate is linked from the <a href="./#models">verified catalog</a>.</div>
   <div class="ad-slot" data-ad="tool-top"></div>
 <noscript><p class="notice" style="margin-bottom:1rem;">JavaScript is currently disabled. Displaying pre-calculated baseline scenario (5,000 in, 2,000 out, 500 calls/day, 22 days/mo, 50% cache hit).</p></noscript>
 <div class="calc-grid" style="margin:1.5rem 0"><section class="card"><h2>Workload assumptions</h2>
@@ -16,15 +16,17 @@
 <div class="control"><label for="cache"><span>Cache-hit share of input</span><strong id="cacheValue"></strong></label><input id="cache" type="range" min="0" max="90" step="5" value="50"></div></section>
 <section class="card"><div class="meta">Estimated monthly API usage</div><div class="result" id="monthly">$105.19</div><p id="daily">$4.78 per working day</p><hr><p>Input cost: <strong id="inputCost">$22.69</strong></p><p>Output cost: <strong id="outputCost">$82.50</strong></p><p>Estimated cache savings: <strong id="savings">$18.56</strong></p><p id="modelNote" style="color:#a0a0b5"></p></section></div>
 <h2>Same workload across verified models</h2><div class="table-wrap"><table><thead><tr><th>Model</th><th>Published input / output</th><th>Estimated month</th><th>Difference</th></tr></thead><tbody id="matrix">
-<tr><td><strong>Claude Fable 5.1</strong></td><td>$10.00 / $50.00</td><td>$1381.88</td><td>+$1276.69</td></tr>
-<tr><td><strong>Claude Opus 5</strong></td><td>$5.00 / $25.00</td><td>$701.25</td><td>+$596.06</td></tr>
-<tr><td><strong>Claude Sonnet 5</strong></td><td>$2.00 / $10.00</td><td>$280.50</td><td>+$175.31</td></tr>
-<tr><td><strong>Claude Haiku 4.5</strong></td><td>$1.00 / $5.00</td><td>$140.25</td><td>+$35.06</td></tr>
-<tr><td><strong>GPT-6 Astra</strong></td><td>$10.00 / $50.00</td><td>$1402.50</td><td>+$1297.31</td></tr>
-<tr><td><strong>GPT-5.6 Sol</strong></td><td>$4.00 / $20.00</td><td>$561.00</td><td>+$455.81</td></tr>
-<tr><td><strong>GPT-5.6 Terra</strong></td><td>$2.00 / $12.00</td><td>$324.50</td><td>+$219.31</td></tr>
-<tr><td><strong>GPT-5.6 Luna</strong></td><td>$0.20 / $1.20</td><td>$32.45</td><td>-$72.74</td></tr>
-<tr><td><strong>Gemini 3.1 Pro</strong></td><td>$2.00 / $12.00</td><td>$324.50</td><td>+$219.31</td></tr>
+<tr><td><strong>Claude Fable 5.2</strong></td><td>$8.00 / $40.00</td><td>$1111.00</td><td>+$1005.81</td></tr>
+<tr><td><strong>Claude Opus 5.5</strong></td><td>$4.00 / $20.00</td><td>$555.50</td><td>+$450.31</td></tr>
+<tr><td><strong>Claude Sonnet 5.5</strong></td><td>$2.00 / $10.00</td><td>$277.75</td><td>+$172.56</td></tr>
+<tr><td><strong>Claude Haiku 5.5</strong></td><td>$0.10 / $0.50</td><td>$14.03</td><td>-$91.16</td></tr>
+<tr><td><strong>GPT-6.2 Astra</strong></td><td>$8.00 / $40.00</td><td>$1111.00</td><td>+$1005.81</td></tr>
+<tr><td><strong>GPT-6.2 Sol</strong></td><td>$2.00 / $10.00</td><td>$277.75</td><td>+$172.56</td></tr>
+<tr><td><strong>GPT-6.1 Terra</strong></td><td>$1.00 / $5.00</td><td>$138.88</td><td>+$33.69</td></tr>
+<tr><td><strong>GPT-6 Luna</strong></td><td>$0.10 / $0.50</td><td>$14.03</td><td>-$91.16</td></tr>
+<tr><td><strong>Gemini 4 Carbon</strong></td><td>$4.00 / $20.00</td><td>$555.50</td><td>+$450.31</td></tr>
+<tr><td><strong>Gemini 4 Neon</strong></td><td>$3.00 / $15.00</td><td>$416.63</td><td>+$311.44</td></tr>
+<tr><td><strong>Gemini 4 Hydrogen</strong></td><td>$1.50 / $7.50</td><td>$208.31</td><td>+$103.13</td></tr>
 <tr><td><strong>Gemini 3.8 Flash</strong></td><td>$0.75 / $3.75</td><td>$105.19</td><td>Selected baseline</td></tr>
 <tr><td><strong>DeepSeek V4.1 Flash</strong></td><td>$0.15 / $0.60</td><td>$17.41</td><td>-$87.78</td></tr>
 <tr><td><strong>DeepSeek V4 Pro</strong></td><td>$0.66 / $1.98</td><td>$62.32</td><td>-$42.87</td></tr>
@@ -58,8 +60,8 @@
   <svg viewBox="0 0 720 220" width="100%" height="auto" role="img" aria-label="Monthly API Cost Comparison across 0%, 50%, and 85% Cache Hit Rates" style="display:block;max-width:100%;font-family:system-ui,-apple-system,sans-serif;">
     <rect width="720" height="220" rx="10" fill="#090b14"/>
     <text x="24" y="30" fill="#e2e8f0" font-size="13" font-weight="700">Monthly Bill Impact of Prompt Caching (55M Input + 22M Output Tokens / Month)</text>
-    <!-- Claude Sonnet 5 -->
-    <text x="24" y="68" fill="#cbd5e1" font-size="11" font-weight="600">Claude Sonnet 5 ($2/$10)</text>
+    <!-- Claude Sonnet 5.5 -->
+    <text x="24" y="68" fill="#cbd5e1" font-size="11" font-weight="600">Claude Sonnet 5.5 ($2/$10)</text>
     <rect x="200" y="54" width="380" height="18" rx="4" fill="#ef4444"/><text x="588" y="67" fill="#fca5a5" font-size="11">$330.00 (0% cache)</text>
     <rect x="200" y="76" width="318" height="18" rx="4" fill="#f59e0b"/><text x="526" y="89" fill="#fcd34d" font-size="11">$280.50 (50% cache)</text>
     <rect x="200" y="98" width="275" height="18" rx="4" fill="#10b981"/><text x="483" y="111" fill="#6ee7b7" font-size="11">$245.85 (85% cache)</text>
@@ -67,13 +69,13 @@
     <text x="24" y="148" fill="#cbd5e1" font-size="11" font-weight="600">DeepSeek V4 Pro ($0.66/$1.98)</text>
     <rect x="200" y="134" width="115" height="18" rx="4" fill="#3b82f6"/><text x="323" y="147" fill="#93c5fd" font-size="11">$79.86 (0% cache)</text>
     <rect x="200" y="156" width="90" height="18" rx="4" fill="#22d3ee"/><text x="298" y="169" fill="#67e8f9" font-size="11">$62.31 (50% cache)</text>
-    <!-- GPT-5.6 Luna -->
-    <text x="24" y="198" fill="#cbd5e1" font-size="11" font-weight="600">GPT-5.6 Luna ($0.20/$1.20)</text>
+    <!-- GPT-6 Luna -->
+    <text x="24" y="198" fill="#cbd5e1" font-size="11" font-weight="600">GPT-6 Luna ($0.10/$0.50)</text>
     <rect x="200" y="185" width="54" height="18" rx="4" fill="#10b981"/><text x="262" y="198" fill="#6ee7b7" font-size="11">$37.40 (0% cache) → $28.05 (85% cache)</text>
   </svg>
   <figcaption style="margin-top:0.65rem;font-size:0.85rem;color:#94a3b8;"><strong>Figure 1:</strong> Even with 85% prompt cache hit rates, output token pricing ($10/1M vs $1.20/1M) remains the dominant cost driver when generating multi-file code patches.</figcaption>
 </figure>
-<p>Notice the architectural takeaway: on Sonnet 5, output tokens alone cost <code>22M × $10 = $220.00</code>, which sets a hard cost floor regardless of how aggressively you cache input prefixes. Teams generating verbose diffs or large JSON payloads save far more by constraining output verbosity (or routing boilerplate generation to GPT-5.6 Luna or DeepSeek V4 Pro) than by micro-optimizing input tokens.</p>
+<p>Notice the architectural takeaway: on Sonnet 5, output tokens alone cost <code>22M × $10 = $220.00</code>, which sets a hard cost floor regardless of how aggressively you cache input prefixes. Teams generating verbose diffs or large JSON payloads save far more by constraining output verbosity (or routing boilerplate generation to GPT-6 Luna or DeepSeek V4 Pro) than by micro-optimizing input tokens.</p>
 <h2>How to build a useful estimate</h2><p>Start with usage from a representative trace rather than a guessed “average prompt.” Include the system message, retrieved documents, tool results, conversation history, and expected output. Calls per day should count every model request inside an agent workflow—not only the number of user sessions.</p><div class="tool-guide-grid"><section><h3>1. Model the typical case</h3><p>Use median input and output sizes for routine traffic. Set cache share to zero unless your provider usage metadata confirms repeated-prefix hits.</p></section><section><h3>2. Stress the expensive case</h3><p>Repeat the estimate with long inputs, longer outputs, retries, and more working days. This gives a range instead of a misleading single forecast.</p></section><section><h3>3. Compare accepted outcomes</h3><p>A lower per-call estimate is not automatically cheaper if the model needs more retries or tool steps. Compare cost per task that passes your evaluation.</p></section></div><h2>What the calculator actually computes</h2><p>For each model, the tool multiplies monthly uncached input tokens by the published input rate, cached input tokens by the displayed cache-read rate, and output tokens by the output rate. It then compares the same workload across the reviewed catalog. It does not predict future prices or provider routing behavior.</p><h2>Questions this result cannot answer</h2><ul><li>Whether the selected model is accurate enough for your task.</li><li>Whether your prompt is eligible for a provider cache or retention tier.</li><li>How much retries, tools, search, embeddings, storage, or human review will cost.</li><li>Whether a promotional rate will still apply when the workload launches.</li></ul><div class="related-links"><strong>Continue the analysis:</strong> read <a href="article-llm-pricing.html">LLM API Cost Planning</a>, check <a href="article-prompt-caching.html">Prompt Caching</a>, or estimate a specific prompt with the <a href="tool-token-counter.html">Token Counter</a>.</div></div>  <section class="tool-explainer"><h2>Frequently asked questions</h2><div class="faq-list"><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Is this a quote from my provider?<span>+</span></button><div class="faq-answer">No. The calculator applies provider-published rates per one million tokens to workload assumptions you choose. It excludes taxes, currency conversion, account tiers, reseller markup, batch discounts, minimum commitments, and any charge outside token usage.</div></div><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Why is my real bill usually higher than an estimate like this?<span>+</span></button><div class="faq-answer">Three causes dominate. Retries and failed calls are still billed. Agent workflows often make several model calls per single user action, so counting user sessions undercounts requests. Retrieved documents, tool results, and conversation history are all billable input tokens, not just the newest message.</div></div><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">How current are the rates used here?<span>+</span></button><div class="faq-answer">Every rate comes from the catalog snapshot stated at the top of this page, and each model row links to its official provider source. Prices in this category change several times a year, so check the source link before making a material commitment.</div></div><div class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Should I model the average case or the expensive case?<span>+</span></button><div class="faq-answer">Both. Run the routine median first, then repeat it with long inputs, longer outputs, more retries, and more working days. A range is more useful than a single number, and the upper bound is what protects a budget.</div></div></div></section>
 </main>
 <footer class="footer"><p>© 2026 AI Agent Hub. Independent, source-linked analysis.</p><div class="policy-links"><a href="about.html">About</a> · <a href="methodology.html">Methodology</a> · <a href="editorial-policy.html">Editorial policy</a> · <a href="contact.html">Corrections</a></div></footer>
