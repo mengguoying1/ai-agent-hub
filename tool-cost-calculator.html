@@ -14,7 +14,7 @@
 <div class="control"><label for="calls"><span>Calls / day</span><strong id="callsValue"></strong></label><input id="calls" type="range" min="10" max="10000" step="10" value="500"></div>
 <div class="control"><label for="days"><span>Working days / month</span><strong id="daysValue"></strong></label><input id="days" type="range" min="1" max="31" value="22"></div>
 <div class="control"><label for="cache"><span>Cache-hit share of input</span><strong id="cacheValue"></strong></label><input id="cache" type="range" min="0" max="90" step="5" value="50"></div></section>
-<section class="card"><div class="meta">Estimated monthly API usage</div><div class="result" id="monthly">$105.19</div><p id="daily">$4.78 per working day</p><hr><p>Input cost: <strong id="inputCost">$22.69</strong></p><p>Output cost: <strong id="outputCost">$82.50</strong></p><p>Estimated cache savings: <strong id="savings">$18.56</strong></p><p id="modelNote" style="color:#a0a0b5"></p></section></div>
+<section class="card"><div class="meta">Estimated monthly API usage</div><div class="result" id="monthly">$105.19</div><p id="daily">$4.78 per working day</p><hr><p>Input cost: <strong id="inputCost">$22.69</strong></p><p>Output cost: <strong id="outputCost">$82.50</strong></p><p>Estimated cache savings: <strong id="savings">$18.56</strong></p><p id="modelNote" style="color:#a0a0b5"></p><div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;"><button type="button" class="btn btn-outline" style="flex:1;min-width:150px;padding:0.55rem 0.8rem;font-size:0.84rem;cursor:pointer;" onclick="copyShareUrl()">Copy Shareable Link</button><button type="button" class="btn btn-outline" style="flex:1;min-width:150px;padding:0.55rem 0.8rem;font-size:0.84rem;cursor:pointer;" onclick="copyMarkdownTable()">Copy Markdown Table</button></div><p id="shareStatus" style="color:#6ee7b7;font-size:0.84rem;margin:0.5rem 0 0;min-height:1.2em;"></p></section></div>
 <h2>Same workload across verified models</h2><div class="table-wrap"><table><thead><tr><th>Model</th><th>Published input / output</th><th>Estimated month</th><th>Difference</th></tr></thead><tbody id="matrix">
 <tr><td><strong>Claude Fable 5.2</strong></td><td>$8.00 / $40.00</td><td>$1111.00</td><td>+$1005.81</td></tr>
 <tr><td><strong>Claude Opus 5.5</strong></td><td>$4.00 / $20.00</td><td>$555.50</td><td>+$450.31</td></tr>
@@ -109,6 +109,41 @@ function render(){
  render();
  window.scrollTo({top:180,behavior:'smooth'});
 }
+function buildShareUrl(){
+ const p=new URLSearchParams({
+  model:select.value,
+  in:document.getElementById('inputTokens').value,
+  out:document.getElementById('outputTokens').value,
+  calls:document.getElementById('calls').value,
+  days:document.getElementById('days').value,
+  cache:document.getElementById('cache').value
+ });
+ return 'https://www.waiagent.win/tool-cost-calculator.html?'+p.toString();
+}
+function copyShareUrl(){
+ const url=buildShareUrl();
+ if(history.replaceState) history.replaceState(null,'','?'+url.split('?')[1]);
+ navigator.clipboard.writeText(url).then(()=>{document.getElementById('shareStatus').textContent='Copied shareable scenario URL to clipboard!';}).catch(()=>{prompt('Copy this scenario URL:',url);});
+}
+function copyMarkdownTable(){
+ const url=buildShareUrl();
+ const inT=(+document.getElementById('inputTokens').value).toLocaleString(),outT=(+document.getElementById('outputTokens').value).toLocaleString(),cDay=(+document.getElementById('calls').value).toLocaleString(),dMo=document.getElementById('days').value,cPct=document.getElementById('cache').value;
+ const ranked=models.map(m=>({m,w:workload(m)})).sort((a,b)=>a.w.total-b.w.total);
+ const lines=['### LLM API Monthly Cost Estimate ('+inT+' in / '+outT+' out, '+cDay+' calls/day × '+dMo+' days, '+cPct+'% cache hit)','| Model | Input / Output (1M) | Est. Monthly Cost |','| :--- | :---: | :---: |'];
+ ranked.forEach(r=>lines.push('| '+r.m.name+' | '+AAH_DATA.utils.fmtPricePair(r.m)+' | **'+money(r.w.total)+'** |'));
+ lines.push('','*Calculated with [AI Agent Hub Cost Calculator]('+url+')*');
+ const md=lines.join('\n');
+ navigator.clipboard.writeText(md).then(()=>{document.getElementById('shareStatus').textContent='Copied Markdown table (ready for GitHub, Slack, or Reddit)!';}).catch(()=>{prompt('Copy Markdown:',md);});
+}
+(function initFromQuery(){
+ const q=new URLSearchParams(window.location.search);
+ if(q.get('model')&&models.some(m=>m.id===q.get('model'))) select.value=q.get('model');
+ if(q.get('in')) document.getElementById('inputTokens').value=q.get('in');
+ if(q.get('out')) document.getElementById('outputTokens').value=q.get('out');
+ if(q.get('calls')) document.getElementById('calls').value=q.get('calls');
+ if(q.get('days')) document.getElementById('days').value=q.get('days');
+ if(q.get('cache')) document.getElementById('cache').value=q.get('cache');
+})();
 render();
 </script><script src="js/ads.js?v=20260918a"></script>
 <script>
