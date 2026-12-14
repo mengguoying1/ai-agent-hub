@@ -58,7 +58,7 @@
 <main id="main-content">
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-badge">Pricing verified December 1, 2026</div>
+    <div class="hero-badge">Pricing verified December 14, 2026</div>
     <h1>AI model comparisons<br>with sources you can check</h1>
     <p>Compare current API prices and context limits, estimate workload cost, and understand the assumptions behind every number. Maintained by engineers, with zero invented monthly bills or unlabeled benchmark claims.</p>
     <div class="hero-btns">
@@ -86,7 +86,7 @@
   <div class="section-inner">
     <div class="section-label">Verified catalog</div>
     <h2 class="section-title">Current API model comparison — December 2026</h2>
-    <p class="section-desc">Prices are USD per one million input/output tokens. Context limits and pricing rechecked December 1, 2026.</p>
+    <p class="section-desc">Prices are USD per one million input/output tokens. Context limits and pricing rechecked December 14, 2026; check the linked provider source before deployment.</p>
 
     <div class="editorial-analysis-card" style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.25);border-radius:14px;padding:1.5rem;margin:1.75rem 0 2rem;line-height:1.7;">
       <h3 style="font-size:1.15rem;margin:0 0 0.75rem;color:#e2e8f0;display:flex;align-items:center;gap:0.5rem;">
@@ -154,9 +154,16 @@
               <td><a href="model-claude-haiku-55.html" style="font-weight:600;">Analysis</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Source ↗</a><br><span class="badge badge-purple">Value leader</span></td>
             </tr>
             <tr>
+              <td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer"><strong>GPT-6.3 Astra</strong></a><br><small>OpenAI</small></td>
+              <td>1.05M</td>
+              <td>Latest OpenAI reasoning model for complex coding, visual design, and research; supports direct audio input, video understanding, and persistent reasoning in the Responses API</td>
+              <td>$8.00 / $40.00<br><small>Cached input $0.40; above 272K input tokens, standard rates rise to $16 / $60 for the full request. Batch rates are half.</small></td>
+              <td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">Official model page ↗</a><br><span class="badge badge-green">New Dec 11</span></td>
+            </tr>
+            <tr>
               <td><a href="model-gpt-62-astra.html"><strong>GPT-6.2 Astra</strong></a><br><small>OpenAI</small></td>
               <td>1.05M</td>
-              <td>Latest OpenAI flagship for computer use, multi-file coding, and Responses API background mode; 20% cheaper than GPT-6 Astra</td>
+              <td>Previous-generation OpenAI flagship retained for comparison; see the linked provider source for current availability and rates</td>
               <td>$8.00 / $40.00<br><small>Prompts over 272K input tokens trigger long-context scaling. Batch API cuts rates 50% to $4 / $20.</small></td>
               <td><a href="model-gpt-62-astra.html" style="font-weight:600;">Analysis</a> · <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">Source ↗</a><br><span class="badge badge-green">Flagship tier</span></td>
             </tr>
@@ -243,9 +250,11 @@
     <div class="changelog-box" style="margin-top:1.75rem;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:1.25rem 1.5rem;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
         <strong style="color:#34d399;font-size:1rem;">December 2026 Pricing &amp; Model Changelog</strong>
-        <span style="font-size:0.82rem;color:#94a3b8;">Maintained by <a href="about-author.html">Meng Guoying</a> · Last audited Dec 1, 2026</span>
+        <span style="font-size:0.82rem;color:#94a3b8;">Maintained by <a href="about-author.html">Meng Guoying</a> · Last audited Dec 14, 2026</span>
       </div>
       <ul style="margin:0;padding-left:1.2rem;color:#cbd5e1;font-size:0.9rem;line-height:1.7;">
+        <li><strong>2026-12-14:</strong> Added OpenAI <strong>GPT-6.3 Astra</strong> ($8/$40 per 1M standard tokens; cached input $0.40; 1.05M context). Standard pricing above 272K input tokens is $16/$60. See the <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">model specification</a> and <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">pricing table</a>.</li>
+        <li><strong>2026-12-14:</strong> Google marks <strong>Gemini 4 Argon</strong> deprecated; from Dec 15, API requests route to Gemini 4 Carbon at Carbon rates. Check your model ID and recalculate before sending requests. <a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon" target="_blank" rel="noopener noreferrer">Google pricing and deprecation notice ↗</a></li>
         <li><strong>2026-12-01:</strong> <a href="model-gemini-4-carbon.html">Gemini 4 Carbon</a> introductory $2/$10 rate ended Nov 30; standard <strong>$4.00 / $20.00</strong> pricing is now live. Read our <a href="article-gemini-4-carbon-december-2026-pricing.html">Dec 1 Migration Guide →</a> · New audits: <a href="article-gpt-6-luna-vs-claude-haiku-55-routing.html">GPT-6 Luna vs Haiku 5.5 ($0.10)</a> &amp; <a href="article-claude-fable-52-vs-gpt-62-astra-agents.html">Fable 5.2 vs GPT-6.2 Astra ($8/$40)</a>.</li>
         <li><strong>2026-11-26:</strong> Added <strong>Gemini 4</strong> family (Carbon, Neon, Hydrogen), upgraded Anthropic to <strong>Claude 5.2 / 5.5</strong> (Haiku 5.5 cut 90% to $0.10/$0.50), and updated OpenAI to <strong>GPT-6.2 Astra/Sol</strong> &amp; <strong>GPT-6 Luna</strong> ($0.10/$0.50).</li>
         <li><strong>2026-11-08:</strong> Logged <a href="model-gemini-38-flash.html">Gemini 3.8 Flash</a> introductory $0.75 / $3.75 tier valid through December 31, 2026, and DeepSeek weekday peak-hour 2x multipliers.</li>
@@ -521,9 +530,10 @@
     <div class="section-label">Primary-source updates</div>
     <h2 class="section-title">What changed in the current catalog</h2>
     <div class="news-grid">
-      <article class="news-card"><div class="news-date">Checked Dec 14, 2026 · OpenAI API</div><h4>GPT-6.3 Astra is now available in the API</h4><p>OpenAI's December 11 release adds GPT-6.3 Astra to the Responses API and Chat Completions for coding, visual design, and research. The Responses API also supports direct audio input and persistent reasoning in beta. Check the live model reference and pricing before choosing a tier; this update makes no unsupported performance or cost comparison. <a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI API changelog ↗</a> · <a href="https://help.openai.com/en/articles/9624314-model-release-notes" target="_blank" rel="noopener noreferrer">Release notes ↗</a></p></article>
+      <article class="news-card"><div class="news-date">Checked Dec 14, 2026 · OpenAI API</div><h4>GPT-6.3 Astra: current API price and limits</h4><p>Released December 11 for coding, visual design, and research. Standard pricing is $8 input / $40 output per 1M tokens, with cached input at $0.40; prompts over 272K input tokens use $16 input / $60 output rates for the entire request. It has a 1.05M context window and 128K maximum output. Batch is half-price; Fast mode doubles standard rates. <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">OpenAI model specification ↗</a> · <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">Pricing tiers ↗</a></p></article>
       <article class="news-card"><div class="news-date">Checked Dec 14, 2026 · Anthropic</div><h4>Claude Opus 4.5 API retirement is scheduled for Jan 22</h4><p>Anthropic lists January 22, 2027 as the planned Claude API retirement date for Opus 4.5. Teams using a pinned model ID should inventory affected services, check their deployment provider's schedule, and run a replacement evaluation before migrating. <a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Anthropic changelog ↗</a></p></article>
       <article class="news-card"><div class="news-date">Checked Dec 14, 2026 · Anthropic</div><h4>Claude Sonnet 4.5 API is retired</h4><p>Anthropic's changelog says API requests to Sonnet 4.5 now return an error and directs developers to Sonnet 5.5. If your application still uses the retired model ID, verify the exact replacement, rerun task and safety evaluations, and deploy with a rollback plan. <a href="https://claude.com/changelog" target="_blank" rel="noopener noreferrer">Anthropic changelog ↗</a></p></article>
+      <article class="news-card"><div class="news-date">Effective Dec 15, 2026 · Google Gemini API</div><h4>Gemini 4 Argon requests route to Carbon</h4><p>Google's pricing documentation marks Argon deprecated. Starting December 15, API requests to <code>gemini-4-argon</code> automatically route to Gemini 4 Carbon and are billed at Carbon rates. The model will also leave the AI Studio selector. Update explicit model IDs and budget calculations; this route does not preserve Argon pricing. <a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon" target="_blank" rel="noopener noreferrer">Google deprecation and pricing notice ↗</a></p></article>
     </div>
   </div>
 </section>
