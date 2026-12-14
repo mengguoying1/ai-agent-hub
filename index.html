@@ -22,7 +22,7 @@
   {"@context":"https://schema.org","@type":"WebSite","name":"AI Agent Hub","url":"https://www.waiagent.win/","description":"Verified AI model pricing and practical developer tools.","publisher":{"@type":"Organization","name":"Meng Guoying"}}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these monthly prices?","acceptedAnswer":{"@type":"Answer","text":"No. They are provider-published rates per one million tokens. Monthly cost depends on your workload."}},{"@type":"Question","name":"Did AI Agent Hub run the benchmark tests?","acceptedAnswer":{"@type":"Answer","text":"No. The benchmark matrix clearly labels vendor-published results and links the source. We do not present them as independent lab results."}},{"@type":"Question","name":"How often is the data reviewed?","acceptedAnswer":{"@type":"Answer","text":"Each data snapshot shows its verification date. We recheck primary sources during updates and accept documented correction reports."}}]}
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these monthly prices?","acceptedAnswer":{"@type":"Answer","text":"No. They are provider-published rates per one million tokens. Monthly cost depends on your workload."}},{"@type":"Question","name":"Did AI Agent Hub run the benchmark tests?","acceptedAnswer":{"@type":"Answer","text":"We do not currently publish cross-model benchmark scores. We will restore them only when each result has a dated primary source and comparable evaluation details."}},{"@type":"Question","name":"How often is the data reviewed?","acceptedAnswer":{"@type":"Answer","text":"Each data snapshot shows its verification date. We recheck primary sources during updates and accept documented correction reports."}}]}
   </script>
   <style>
     .source-note{margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid rgba(124,92,252,.28);border-radius:12px;background:rgba(124,92,252,.07);color:#b8b8ca;line-height:1.7}
@@ -106,7 +106,7 @@
         </div>
         <div style="background:rgba(0,0,0,0.25);padding:1rem;border-radius:10px;border-left:3px solid #10b981;">
           <strong style="color:#fff;font-size:0.95rem;">3. Benchmark Pass Rate vs Loop Retries</strong>
-          <p style="color:#a0a0b5;font-size:0.88rem;margin-top:0.35rem;">A cheaper $0.20/1M model that fails test suites and retries 6 times consumes 6x tokens, easily outspending a $2.00/1M model that passes on turn 1. Check the <a href="#leaderboard">SWE-bench Verified Leaderboard</a> below to evaluate coding reliability alongside cost.</p>
+          <p style="color:#a0a0b5;font-size:0.88rem;margin-top:0.35rem;">A cheaper $0.20/1M model that fails test suites and retries 6 times consumes 6x tokens, easily outspending a $2.00/1M model that passes on turn 1. See the <a href="#leaderboard">benchmark evidence policy</a> below before comparing model scores.</p>
         </div>
         <div style="background:rgba(0,0,0,0.25);padding:1rem;border-radius:10px;border-left:3px solid #f59e0b;">
           <strong style="color:#fff;font-size:0.95rem;">4. Batch API vs Real-Time Workloads</strong>
@@ -154,11 +154,11 @@
               <td><a href="model-claude-haiku-55.html" style="font-weight:600;">Analysis</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Source ↗</a><br><span class="badge badge-purple">Value leader</span></td>
             </tr>
             <tr>
-              <td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer"><strong>GPT-6.3 Astra</strong></a><br><small>OpenAI</small></td>
+              <td><a href="model-gpt-63-astra.html"><strong>GPT-6.3 Astra</strong></a><br><small>OpenAI</small></td>
               <td>1.05M</td>
-              <td>Latest OpenAI reasoning model for complex coding, visual design, and research; supports direct audio input, video understanding, and persistent reasoning in the Responses API</td>
-              <td>$8.00 / $40.00<br><small>Cached input $0.40; above 272K input tokens, standard rates rise to $16 / $60 for the full request. Batch rates are half.</small></td>
-              <td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">Official model page ↗</a><br><span class="badge badge-green">New Dec 11</span></td>
+              <td>Latest OpenAI reasoning model for complex coding, visual design, and research; supports audio and video input in the Responses API</td>
+              <td>$8.00 / $40.00<br><small>Cached input $0.40. Above 272K input tokens, standard rates are $16 / $60 for the full request. Batch rates are half; Fast mode doubles standard rates.</small></td>
+              <td><a href="model-gpt-63-astra.html" style="font-weight:600;">Analysis</a> · <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">Source ↗</a><br><span class="badge badge-green">New Dec 11</span></td>
             </tr>
             <tr>
               <td><a href="model-gpt-62-astra.html"><strong>GPT-6.2 Astra</strong></a><br><small>OpenAI</small></td>
@@ -264,177 +264,9 @@
   </div>
 </section>
 
-<section class="section" id="leaderboard">
-  <div class="section-inner">
-    <div class="section-label">Verified Performance &amp; SWE-bench Rankings</div>
-    <h2 class="section-title">Frontier Model Capability &amp; Coding Leaderboard</h2>
-    <p class="section-desc">Comparing repository-scale software engineering (SWE-bench Verified) and autonomous CLI execution (Terminal-Bench 2.1) across all verified models. The Value Index measures coding performance relative to effective token pricing.</p>
-    <figure style="margin:1.5rem 0 2rem;background:rgba(12,14,24,0.85);border:1px solid rgba(124,92,252,0.28);border-radius:14px;padding:1.25rem;">
-      <svg viewBox="0 0 760 285" width="100%" height="auto" role="img" aria-label="December 2026 LLM Capability vs Price Efficiency Quadrant Chart" style="display:block;max-width:100%;font-family:system-ui,-apple-system,sans-serif;">
-        <rect width="760" height="285" rx="10" fill="#090b14"/>
-        <rect x="65" y="24" width="335" height="125" fill="rgba(16,185,129,0.06)" rx="6"/>
-        <text x="76" y="42" fill="#34d399" font-size="11" font-weight="700">HIGH VALUE SWEET SPOT (≥60% Coding Score, ≤$2.00/1M)</text>
-        <line x1="65" y1="230" x2="730" y2="230" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-        <line x1="65" y1="24" x2="65" y2="230" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-        <line x1="65" y1="149" x2="730" y2="149" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
-        <line x1="400" y1="24" x2="400" y2="230" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
-        <text x="15" y="140" fill="#94a3b8" font-size="11" transform="rotate(-90 15 140)">SWE-bench Pro/Verified (%)</text>
-        <text x="330" y="268" fill="#94a3b8" font-size="11">Input Token Rate ($ / 1M Tokens, Log-Scaled)</text>
-        <text x="32" y="36" fill="#64748b" font-size="10">95%</text>
-        <text x="32" y="96" fill="#64748b" font-size="10">75%</text>
-        <text x="32" y="152" fill="#64748b" font-size="10">60%</text>
-        <text x="32" y="228" fill="#64748b" font-size="10">50%</text>
-        <text x="70" y="246" fill="#64748b" font-size="10">$0.10</text>
-        <text x="200" y="246" fill="#64748b" font-size="10">$0.66</text>
-        <text x="380" y="246" fill="#64748b" font-size="10">$2.00</text>
-        <text x="530" y="246" fill="#64748b" font-size="10">$4.00</text>
-        <text x="690" y="246" fill="#64748b" font-size="10">$8.00</text>
-        <circle cx="88" cy="136" r="7" fill="#10b981"/><text x="100" y="139" fill="#e2e8f0" font-size="11" font-weight="600">GPT-6 Luna (64.1% · $0.10)</text>
-        <circle cx="88" cy="166" r="6" fill="#a78bfa"/><text x="100" y="170" fill="#cbd5e1" font-size="10">Claude Haiku 5.5 (58.1% · $0.10)</text>
-        <circle cx="215" cy="146" r="7" fill="#22d3ee"/><text x="227" y="150" fill="#e2e8f0" font-size="10">DeepSeek V4 Pro (62.1%)</text>
-        <circle cx="385" cy="74" r="8" fill="#a78bfa"/><text x="222" y="70" fill="#e2e8f0" font-size="11" font-weight="700">Claude Sonnet 5.5 (81.3% · $2)</text>
-        <circle cx="385" cy="100" r="7" fill="#34d399"/><text x="398" y="104" fill="#e2e8f0" font-size="11" font-weight="600">GPT-6.2 Sol (74.2% · $2)</text>
-        <circle cx="535" cy="80" r="7" fill="#c084fc"/><text x="547" y="84" fill="#cbd5e1" font-size="10">Claude Opus 5.5 (79.5% · $4)</text>
-        <circle cx="535" cy="122" r="7" fill="#60a5fa"/><text x="547" y="126" fill="#93c5fd" font-size="10">Gemini 4 Carbon (68.0% · $4)</text>
-        <circle cx="695" cy="36" r="8" fill="#f472b6"/><text x="530" y="34" fill="#f9a8d4" font-size="11" font-weight="700">Claude Fable 5.2 (93.3% · $8)</text>
-        <circle cx="695" cy="90" r="7" fill="#fb923c"/><text x="556" y="105" fill="#fdba74" font-size="10">GPT-6.2 Astra (77.0% · $8)</text>
-      </svg>
-      <figcaption style="margin-top:0.75rem;font-size:0.86rem;color:#94a3b8;"><strong>Figure 1:</strong> Capability vs. Input Cost efficiency map across December 2026 verified models. Data plotted from <a href="methodology.html">AI Agent Hub December 1, 2026 snapshot</a>.</figcaption>
-    </figure>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Rank &amp; Model</th>
-            <th>SWE-bench Verified</th>
-            <th>Terminal-Bench 2.1</th>
-            <th>Context Window</th>
-            <th>Pricing (1M Tokens)</th>
-            <th>Value Index</th>
-          </tr>
-        </thead>
-        <tbody>
-<!-- GENERATED:leaderboard-rows -->
-            <tr>
-              <td><span class="badge badge-purple">#1</span> <a href="model-claude-fable-52.html"><strong>Claude Fable 5.2</strong></a><br><small>Anthropic · Frontier Flagship</small></td>
-              <td><strong>93.3%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:93.3%;"></div></div></td>
-              <td><strong>89.4%</strong></td>
-              <td>1M</td>
-              <td>$8.00 / $40.00</td>
-              <td><span class="badge badge-purple">81 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-purple">#2</span> <a href="model-claude-sonnet-55.html"><strong>Claude Sonnet 5.5</strong></a><br><small>Anthropic · Production Workhorse</small></td>
-              <td><strong>81.3%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:81.3%;"></div></div></td>
-              <td><strong>84.2%</strong></td>
-              <td>1M</td>
-              <td>$2.00 / $10.00</td>
-              <td><span class="badge badge-green">95 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-purple">#3</span> <a href="model-claude-opus-55.html"><strong>Claude Opus 5.5</strong></a><br><small>Anthropic · Heavy Reasoning</small></td>
-              <td><strong>79.5%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:79.5%;"></div></div></td>
-              <td><strong>86.4%</strong></td>
-              <td>1M</td>
-              <td>$4.00 / $20.00</td>
-              <td><span class="badge badge-cyan">88 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#4</span> <a href="model-gpt-62-astra.html"><strong>GPT-6.2 Astra</strong></a><br><small>OpenAI · Frontier Flagship</small></td>
-              <td><strong>77%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:77%;"></div></div></td>
-              <td><strong>89.8%</strong></td>
-              <td>1.05M</td>
-              <td>$8.00 / $40.00</td>
-              <td><span class="badge badge-purple">76 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#5</span> <a href="model-gpt-62-sol.html"><strong>GPT-6.2 Sol</strong></a><br><small>OpenAI · Production Workhorse</small></td>
-              <td><strong>74.2%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:74.2%;"></div></div></td>
-              <td><strong>85.1%</strong></td>
-              <td>1.05M</td>
-              <td>$2.00 / $10.00</td>
-              <td><span class="badge badge-cyan">92 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#6</span> <a href="model-gemini-4-carbon.html"><strong>Gemini 4 Carbon</strong></a><br><small>Google DeepMind · Heavy Reasoning</small></td>
-              <td><strong>68%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:68%;"></div></div></td>
-              <td><strong>84.5%</strong></td>
-              <td>1M</td>
-              <td>$4.00 / $20.00</td>
-              <td><span class="badge badge-purple">83 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#7</span> <a href="model-gpt-61-terra.html"><strong>GPT-6.1 Terra</strong></a><br><small>OpenAI · Balanced Tier</small></td>
-              <td><strong>66.5%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:66.5%;"></div></div></td>
-              <td><strong>80.2%</strong></td>
-              <td>1.05M</td>
-              <td>$1.00 / $5.00</td>
-              <td><span class="badge badge-cyan">94 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#8</span> <a href="model-gemini-4-neon.html"><strong>Gemini 4 Neon</strong></a><br><small>Google DeepMind · Multimodal Reasoning</small></td>
-              <td><strong>65.4%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:65.4%;"></div></div></td>
-              <td><strong>81.8%</strong></td>
-              <td>1M</td>
-              <td>$3.00 / $15.00</td>
-              <td><span class="badge badge-cyan">85 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#9</span> <a href="model-gpt-6-luna.html"><strong>GPT-6 Luna</strong></a><br><small>OpenAI · Value Champion</small></td>
-              <td><strong>64.1%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:64.1%;"></div></div></td>
-              <td><strong>85.2%</strong></td>
-              <td>1.05M</td>
-              <td>$0.10 / $0.50</td>
-              <td><span class="badge badge-green">99 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#10</span> <a href="model-gemini-4-hydrogen.html"><strong>Gemini 4 Hydrogen</strong></a><br><small>Google DeepMind · High-Speed Agent</small></td>
-              <td><strong>62.8%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:62.8%;"></div></div></td>
-              <td><strong>79.6%</strong></td>
-              <td>1M</td>
-              <td>$1.50 / $7.50</td>
-              <td><span class="badge badge-cyan">89 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#11</span> <a href="model-deepseek-v4-pro.html"><strong>DeepSeek V4 Pro</strong></a><br><small>DeepSeek · Reasoning Specialist</small></td>
-              <td><strong>62.1%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:62.1%;"></div></div></td>
-              <td><strong>81.3%</strong></td>
-              <td>1M</td>
-              <td>$0.66 / $1.98</td>
-              <td><span class="badge badge-green">96 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#12</span> <a href="model-gemini-38-flash.html"><strong>Gemini 3.8 Flash</strong></a><br><small>Google DeepMind · High-Speed Agent</small></td>
-              <td><strong>58.7%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:58.7%;"></div></div></td>
-              <td><strong>78%</strong></td>
-              <td>1M</td>
-              <td>$0.75 / $3.75</td>
-              <td><span class="badge badge-cyan">93 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#13</span> <a href="model-claude-haiku-55.html"><strong>Claude Haiku 5.5</strong></a><br><small>Anthropic · Fast Triage</small></td>
-              <td><strong>58.1%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:58.1%;"></div></div></td>
-              <td><strong>75.4%</strong></td>
-              <td>1M</td>
-              <td>$0.10 / $0.50</td>
-              <td><span class="badge badge-green">97 / 100</span></td>
-            </tr>
-            <tr>
-              <td><span class="badge badge-blue">#14</span> <a href="model-deepseek-v41-flash.html"><strong>DeepSeek V4.1 Flash</strong></a><br><small>DeepSeek · Ultra-Budget Leader</small></td>
-              <td><strong>57.3%</strong><br><div style="background:rgba(255,255,255,0.08);border-radius:999px;height:5px;width:110px;margin-top:5px;overflow:hidden;"><div style="background:linear-gradient(90deg,var(--cyber-purple),var(--neon-cyan));height:100%;width:57.3%;"></div></div></td>
-              <td><strong>76.5%</strong></td>
-              <td>1M</td>
-              <td>$0.15 / $0.60</td>
-              <td><span class="badge badge-green">98 / 100</span></td>
-            </tr>
-          <!-- /GENERATED:leaderboard-rows -->
-        </tbody>
-      </table>
-    </div>
-    <div class="source-note">Scores reflect published SWE-bench Verified and Terminal-Bench 2.1 evaluations. Scaffolds and prompts vary. Filter and sort interactively in the <a href="tool-benchmark-compare.html">Benchmark Matrix Tool</a>.</div>
-  </div>
-</section>
+<section class='section' id='leaderboard' style='background:rgba(255,255,255,.01);'><div class='section-inner'><div class='section-label'>Benchmark data review</div><h2 class='section-title'>Benchmark scores are paused pending source verification</h2><p class='section-desc'>We have withdrawn cross-model rankings, score percentages, and value-index figures because the current page does not provide a dated primary source and comparable test configuration for every model. Results vary by benchmark version, harness, tool access, and run settings. We will restore a comparison only when each row links to its original source and records the evaluation conditions.</p><div class='source-note'>For current model prices and context limits, use the <a href='#models'>source-linked catalog</a>. For benchmark decisions, record the exact model ID, benchmark version, harness, and run date, then test representative tasks from your own workflow. Read our <a href='methodology.html'>methodology</a>.<!-- GENERATED:leaderboard-rows -->
 
+          <!-- /GENERATED:leaderboard-rows --></div></div></section>
 <section class="section" id="pricing" style="background:rgba(255,255,255,.01);">
   <div class="section-inner">
     <div class="section-label">Unit-price snapshot</div>
@@ -465,9 +297,9 @@
         <div class="pricing-detail">$2 / $10 standard production workhorse</div>
         <ul class="pricing-features">
           <li>1M context window</li>
-          <li>81.3% SWE-bench Pro/Verified tier</li>
           <li>95% prompt caching discount ($0.10/1M)</li>
-          <li>Industry default for autonomous coding</li>
+          <li>Official rate: $2 / $10 per 1M tokens</li>
+          <li>Evaluate against your own coding tasks</li>
         </ul>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-top:1.25rem;">
           <a href="model-claude-sonnet-55.html" class="btn btn-outline" style="flex:1;text-align:center;padding:0.65rem 0.8rem;font-size:0.85rem;">Deep Dive →</a>
@@ -496,10 +328,10 @@
         <div class="pricing-price">$0.15 / $0.60 <span>/ 1M tokens (input/output)</span></div>
         <div class="pricing-detail">Sub-dollar economics with $0.003 cache read</div>
         <ul class="pricing-features">
-          <li>1M context &amp; 384K max output</li>
+          <li>1M context window</li>
           <li>Off-peak: $0.15 in / $0.60 out</li>
-          <li>OpenAI SDK drop-in compatibility</li>
-          <li>57.3% coding benchmark rate</li>
+          <li>Peak-hour rates: $0.30 / $1.20</li>
+          <li>Check provider docs for current API compatibility</li>
         </ul>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-top:1.25rem;">
           <a href="model-deepseek-v41-flash.html" class="btn btn-outline" style="flex:1;text-align:center;padding:0.65rem 0.8rem;font-size:0.85rem;">Deep Dive →</a>
@@ -518,7 +350,7 @@
     <div class="guide-grid">
       <article class="article-card"><div class="article-meta">Interactive calculator</div><h3>AI API Cost Calculator</h3><p>Enter your actual calls, input/output sizes, cache rate, and working days. Every assumption stays visible.</p><a href="tool-cost-calculator.html">Calculate workload cost →</a></article>
       <article class="article-card"><div class="article-meta">Text estimator</div><h3>Token Counter & Cost Estimator</h3><p>Estimate tokens for pasted text and compare the same workload across the verified catalog.</p><a href="tool-token-counter.html">Estimate tokens →</a></article>
-      <article class="article-card"><div class="article-meta">Vendor benchmark matrix</div><h3>Benchmark Comparison</h3><p>Sort a deliberately small set of comparable, vendor-published coding results with the source and caveat shown.</p><a href="tool-benchmark-compare.html">Open benchmark matrix →</a></article>
+      <article class="article-card"><div class="article-meta">Vendor benchmark matrix</div><h3>Benchmark Comparison</h3><p>Benchmark figures are temporarily withheld while source traceability and evaluation conditions are audited.</p><a href="tool-benchmark-compare.html">Open benchmark matrix →</a></article>
       <article class="article-card"><div class="article-meta">Rule-based decision aid</div><h3>Model Shortlist Wizard</h3><p>Build a transparent shortlist by workload, unit-price priority, and context need.</p><a href="tool-agent-selector.html">Build a shortlist →</a></article>
       <article class="article-card"><div class="article-meta">Architecture worksheet</div><h3>Agent Blueprint Builder</h3><p>Generate a reviewable blueprint covering permissions, approvals, budgets, and evaluation.</p><a href="tool-agent-builder-lab.html">Build a blueprint →</a></article>
     </div>

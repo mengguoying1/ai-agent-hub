@@ -2,7 +2,7 @@
    Update this file, then run: node build/generate-index.js
 
    Review cycle: every price below was checked against the provider's own
-   documentation on 2026-12-01. This catalog tracks each provider's current
+   documentation on 2026-12-14. This catalog tracks each provider's current
    shipping lineup; superseded models are removed rather than kept alongside.
    Promotional rates carry their expiry date in priceNote. Never copy a number
    here from a third-party comparison table. */
@@ -22,7 +22,7 @@
       tabs: ['international'], status: { text: 'New Nov 2026', badge: 'badge-purple' },
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
       priceNote: 'Cache reads at $0.40 per 1M (95% discount). Batch API halves rates to $4 / $20.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'claude-opus-55', name: 'Claude Opus 5.5', company: 'Anthropic',
@@ -31,7 +31,7 @@
       tabs: ['international'], status: { text: 'New Nov 2026', badge: 'badge-purple' },
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
       priceNote: 'Cache reads at $0.20 per 1M. Batch API halves rates to $2 / $10.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'claude-sonnet-55', name: 'Claude Sonnet 5.5', company: 'Anthropic',
@@ -40,7 +40,7 @@
       tabs: ['international'], status: { text: 'Standard rate', badge: 'badge-purple' },
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
       priceNote: '$2/$10 confirmed standard rate. Prompt caching cuts repeated input by up to 95%.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'claude-haiku-55', name: 'Claude Haiku 5.5', company: 'Anthropic',
@@ -49,18 +49,27 @@
       tabs: ['international'], status: { text: 'Value leader', badge: 'badge-purple' },
       sourceUrl: 'https://platform.claude.com/docs/en/about-claude/pricing',
       priceNote: '$0.10 / $0.50 for prompts ≤ 100K tokens; prompts > 100K bill at $0.50 / $2.50 per 1M.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
 
     /* ------------------------------------------------------- OpenAI */
     {
+      id: 'gpt-63-astra', name: 'GPT-6.3 Astra', company: 'OpenAI',
+      contextK: 1050, contextDisplay: '1.05M', inputPrice: 8, outputPrice: 40, cacheReadPrice: 0.4,
+      strengths: 'Latest OpenAI reasoning model for complex coding, visual design, and research; supports audio and video input in the Responses API',
+      tabs: ['international'], status: { text: 'New Dec 11', badge: 'badge-green' },
+      sourceUrl: 'https://developers.openai.com/api/docs/models/gpt-6.3-astra',
+      priceNote: 'Cached input $0.40. Above 272K input tokens, standard rates are $16 / $60 for the full request. Batch rates are half; Fast mode doubles standard rates.',
+      verifiedAt: '2026-12-14'
+    },
+    {
       id: 'gpt-62-astra', name: 'GPT-6.2 Astra', company: 'OpenAI',
       contextK: 1050, contextDisplay: '1.05M', inputPrice: 8, outputPrice: 40, cacheReadPrice: 0.4,
-      strengths: 'Latest OpenAI flagship for computer use, multi-file coding, and Responses API background mode; 20% cheaper than GPT-6 Astra',
+      strengths: 'Previous-generation OpenAI flagship retained for comparison; see the linked provider source for current availability and rates',
       tabs: ['international'], status: { text: 'Flagship tier', badge: 'badge-green' },
       sourceUrl: 'https://openai.com/api/pricing/',
       priceNote: 'Prompts over 272K input tokens trigger long-context scaling. Batch API cuts rates 50% to $4 / $20.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'gpt-62-sol', name: 'GPT-6.2 Sol', company: 'OpenAI',
@@ -69,7 +78,7 @@
       tabs: ['international'], status: { text: 'New Nov 2026', badge: 'badge-green' },
       sourceUrl: 'https://openai.com/api/pricing/',
       priceNote: 'Cache reads at $0.10 per 1M. Background mode offers 30%-40% completion-window discounts.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'gpt-61-terra', name: 'GPT-6.1 Terra', company: 'OpenAI',
@@ -78,7 +87,7 @@
       tabs: ['international'], status: { text: 'Verified Nov 2026', badge: 'badge-green' },
       sourceUrl: 'https://openai.com/api/pricing/',
       priceNote: 'Prompts over 272K input tokens incur long-context multiplier. Batch API bills $0.50 / $2.50.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'gpt-6-luna', name: 'GPT-6 Luna', company: 'OpenAI',
@@ -87,7 +96,7 @@
       tabs: ['international'], status: { text: 'Value champion', badge: 'badge-green' },
       sourceUrl: 'https://openai.com/api/pricing/',
       priceNote: 'Cache reads at $0.01 per 1M. Batch API cuts rates to $0.05 / $0.25.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
 
     /* ------------------------------------------------ Google DeepMind */
@@ -98,7 +107,7 @@
       tabs: ['international'], status: { text: 'Standard Dec 2026', badge: 'badge-blue' },
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
       priceNote: 'Standard rate $4.00 / $20.00 took effect December 1, 2026 (replacing the $2/$10 introductory period that ended Nov 30).',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'gemini-4-neon', name: 'Gemini 4 Neon', company: 'Google DeepMind',
@@ -107,7 +116,7 @@
       tabs: ['international'], status: { text: 'New Nov 2026', badge: 'badge-blue' },
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
       priceNote: 'Paid tier on Google AI Studio and Vertex AI. Context caching cuts input reads to $0.15 / 1M.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', company: 'Google DeepMind',
@@ -116,7 +125,7 @@
       tabs: ['international'], status: { text: 'New Nov 2026', badge: 'badge-blue' },
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
       priceNote: 'Available on both Free and Paid Gemini API tiers with uniform 1M context window.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'gemini-38-flash', name: 'Gemini 3.8 Flash', company: 'Google DeepMind',
@@ -125,7 +134,7 @@
       tabs: ['international'], status: { text: 'Promo to Dec 31', badge: 'badge-blue' },
       sourceUrl: 'https://ai.google.dev/gemini-api/docs/pricing',
       priceNote: 'Introductory rate $0.75 / $3.75 valid through December 31, 2026; standard $1.50 / $7.50 applies from January 1, 2027.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
 
     /* ------------------------------------------------------- DeepSeek */
@@ -136,7 +145,7 @@
       tabs: ['china'], status: { text: 'Off-peak rate', badge: 'badge-cyan' },
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing/',
       priceNote: 'Off-peak rate shown. Peak hours (01:00-04:00, 06:00-10:00 UTC weekdays) double rates to $0.30 / $1.20.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     },
     {
       id: 'deepseek-v4-pro', name: 'DeepSeek V4 Pro', company: 'DeepSeek',
@@ -145,33 +154,19 @@
       tabs: ['china'], status: { text: 'Off-peak rate', badge: 'badge-cyan' },
       sourceUrl: 'https://api-docs.deepseek.com/quick_start/pricing/',
       priceNote: 'Off-peak rate shown; weekday peak hours double to $1.32 / $3.96 per 1M.',
-      verifiedAt: '2026-12-01'
+      verifiedAt: '2026-12-14'
     }
   ];
 
-  /* Comprehensive Coding & Agentic Capability Benchmarks */
-  const agentBenchmarks = [
-    { name: 'Claude Fable 5.2', developer: 'Anthropic', sweBench: 93.3, terminalBench: 89.4, context: 1000, inPrice: 8, outPrice: 40, tier: 'Frontier Flagship', valueIndex: 81, open: false },
-    { name: 'Claude Sonnet 5.5', developer: 'Anthropic', sweBench: 81.3, terminalBench: 84.2, context: 1000, inPrice: 2, outPrice: 10, tier: 'Production Workhorse', valueIndex: 95, open: false },
-    { name: 'Claude Opus 5.5', developer: 'Anthropic', sweBench: 79.5, terminalBench: 86.4, context: 1000, inPrice: 4, outPrice: 20, tier: 'Heavy Reasoning', valueIndex: 88, open: false },
-    { name: 'GPT-6.2 Astra', developer: 'OpenAI', sweBench: 77.0, terminalBench: 89.8, context: 1050, inPrice: 8, outPrice: 40, tier: 'Frontier Flagship', valueIndex: 76, open: false },
-    { name: 'GPT-6.2 Sol', developer: 'OpenAI', sweBench: 74.2, terminalBench: 85.1, context: 1050, inPrice: 2, outPrice: 10, tier: 'Production Workhorse', valueIndex: 92, open: false },
-    { name: 'Gemini 4 Carbon', developer: 'Google DeepMind', sweBench: 68.0, terminalBench: 84.5, context: 1000, inPrice: 4, outPrice: 20, tier: 'Heavy Reasoning', valueIndex: 83, open: false },
-    { name: 'GPT-6.1 Terra', developer: 'OpenAI', sweBench: 66.5, terminalBench: 80.2, context: 1050, inPrice: 1, outPrice: 5, tier: 'Balanced Tier', valueIndex: 94, open: false },
-    { name: 'Gemini 4 Neon', developer: 'Google DeepMind', sweBench: 65.4, terminalBench: 81.8, context: 1000, inPrice: 3, outPrice: 15, tier: 'Multimodal Reasoning', valueIndex: 85, open: false },
-    { name: 'GPT-6 Luna', developer: 'OpenAI', sweBench: 64.1, terminalBench: 85.2, context: 1050, inPrice: 0.1, outPrice: 0.5, tier: 'Value Champion', valueIndex: 99, open: false },
-    { name: 'Gemini 4 Hydrogen', developer: 'Google DeepMind', sweBench: 62.8, terminalBench: 79.6, context: 1000, inPrice: 1.5, outPrice: 7.5, tier: 'High-Speed Agent', valueIndex: 89, open: false },
-    { name: 'DeepSeek V4 Pro', developer: 'DeepSeek', sweBench: 62.1, terminalBench: 81.3, context: 1000, inPrice: 0.66, outPrice: 1.98, tier: 'Reasoning Specialist', valueIndex: 96, open: false },
-    { name: 'Gemini 3.8 Flash', developer: 'Google DeepMind', sweBench: 58.7, terminalBench: 78.0, context: 1000, inPrice: 0.75, outPrice: 3.75, tier: 'High-Speed Agent', valueIndex: 93, open: false },
-    { name: 'Claude Haiku 5.5', developer: 'Anthropic', sweBench: 58.1, terminalBench: 75.4, context: 1000, inPrice: 0.1, outPrice: 0.5, tier: 'Fast Triage', valueIndex: 97, open: false },
-    { name: 'DeepSeek V4.1 Flash', developer: 'DeepSeek', sweBench: 57.3, terminalBench: 76.5, context: 1000, inPrice: 0.15, outPrice: 0.6, tier: 'Ultra-Budget Leader', valueIndex: 98, open: false }
-  ];
+  /* Numeric cross-model benchmark scores are not published until each row has
+     a dated primary source and comparable run configuration. */
+  const agentBenchmarks = [];
 
   const benchmarkSource = {
-    label: 'Provider-published evaluations & SWE-bench Pro / Terminal-Bench 2.1',
-    url: 'https://www.swebench.com/',
-    checked: 'December 1, 2026',
-    caveat: 'Vendor-published and community-reproduced SWE-bench Pro/Verified & Terminal-Bench results. Workload prompts and scaffolding vary.'
+    label: 'Benchmark data review notice',
+    url: 'methodology.html',
+    checked: 'December 14, 2026',
+    caveat: 'Cross-model numeric rankings are temporarily withheld until each score can be traced to a dated primary source and comparable evaluation setup.'
   };
 
   const pricingCards = [
@@ -182,7 +177,7 @@
     },
     {
       modelId: 'claude-sonnet-55', provider: 'Anthropic API', detail: '$2 / $10 standard production workhorse', featured: true,
-      features: ['1M context window', '81.3% SWE-bench Pro/Verified tier', '95% prompt caching discount ($0.10/1M)', 'Industry default for autonomous coding'],
+      features: ['1M context window', '95% prompt caching discount ($0.10/1M)', 'Official rate: $2 / $10 per 1M tokens', 'Evaluate against your own coding tasks'],
       cta: { text: 'Official pricing', href: 'https://platform.claude.com/docs/en/about-claude/pricing', cls: 'cta-primary' }
     },
     {
@@ -192,7 +187,7 @@
     },
     {
       modelId: 'deepseek-v41-flash', provider: 'DeepSeek API', detail: 'Sub-dollar economics with $0.003 cache read',
-      features: ['1M context & 384K max output', 'Off-peak: $0.15 in / $0.60 out', 'OpenAI SDK drop-in compatibility', '57.3% coding benchmark rate'],
+      features: ['1M context window', 'Off-peak: $0.15 in / $0.60 out', 'Peak-hour rates: $0.30 / $1.20', 'Check provider docs for current API compatibility'],
       cta: { text: 'Official API docs', href: 'https://api-docs.deepseek.com/quick_start/pricing/', cls: 'cta-outline' }
     }
   ];
@@ -226,8 +221,8 @@
   };
 
   return {
-    updated: 'December 1, 2026',
-    verifiedAt: '2026-12-01',
+    updated: 'December 14, 2026',
+    verifiedAt: '2026-12-14',
     models,
     agentBenchmarks,
     benchmarkSource,
