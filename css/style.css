@@ -1094,3 +1094,5 @@ pre code {
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+.article-figure{margin:24px auto;text-align:center}.article-figure img{max-width:min(760px,100%);height:auto;border-radius:12px}.article-figure figcaption{font-size:14px;opacity:.75;margin-top:8px}
