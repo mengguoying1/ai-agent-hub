@@ -15,25 +15,25 @@ const ROOT = path.join(__dirname, '..');
 const DATA = require(path.join(ROOT, 'js', 'model-data.js'));
 const MODELS = DATA.models;
 const HOST = 'https://www.waiagent.win';
-const TODAY_ISO = '2026-12-01';
-const TODAY_HUMAN = 'December 1, 2026';
+const TODAY_ISO = '2026-12-26';
+const TODAY_HUMAN = 'December 26, 2026';
 const VERIFIED_HUMAN = 'December 2026';
 
 /* Cache-write billing assumption per provider, stated on every page. */
 const WRITE_MULT = { 'Anthropic': 1.25, 'OpenAI': 1.25, 'Google DeepMind': 1.0, 'DeepSeek': 1.0 };
 const WRITE_NOTE = {
-  'Anthropic': 'cache writes bill at 1.25x the input rate',
+  'Anthropic': '5-minute cache writes bill at 1.25x the input rate (1-hour writes at 2x)',
   'OpenAI': 'cache writes bill at 1.25x the uncached input rate',
-  'Google DeepMind': 'cache writes bill at the input rate (per-hour cache storage is excluded)',
+  'Google DeepMind': 'implicit cache writes are free through Jan 11, 2027 (1.25x billing begins Jan 12, 2027 on Gemini 4)',
   'DeepSeek': 'cache writes bill at the standard input rate'
 };
 
 /* Head-to-head pairs, chosen for search intent (same tier / same list price). */
 const PAIRS = [
-  ['claude-fable-52', 'gpt-62-astra'],
-  ['claude-sonnet-55', 'gpt-62-sol'],
-  ['claude-opus-55', 'gemini-4-carbon'],
-  ['gemini-4-hydrogen', 'gpt-61-terra'],
+  ['claude-fable-52', 'gpt-63-astra'],
+  ['claude-opus-56', 'gemini-4-carbon'],
+  ['claude-sonnet-56', 'gpt-62-sol'],
+  ['gemini-helium', 'gpt-61-terra'],
   ['gpt-6-luna', 'claude-haiku-55'],
   ['gpt-6-luna', 'deepseek-v41-flash'],
   ['gemini-38-flash', 'deepseek-v41-flash'],
@@ -42,32 +42,33 @@ const PAIRS = [
 
 /* Model-specific engineering notes & production nuances */
 const MODEL_ENGINEERING_NOTES = {
-  'claude-fable-52': 'Fable 5.2 is Anthropic\'s latest top-tier autonomous agent model, lowering headline pricing 20% from Fable 5.1 ($10/$50) down to $8/$40 while maintaining a 95% cache read discount ($0.40/1M). With 128K maximum output tokens and top-tier SWE-bench Pro scores, Fable 5.2 can execute comprehensive multi-module refactorings in a single pass.',
-  'claude-opus-55': 'Opus 5.5 (released late 2026) trims Opus 5 pricing down to $4/$20 while keeping adaptive thinking always on and speeding up output token generation. It is ideal as an architectural escalation brain paired with Sonnet 5.5 or Haiku 5.5 in a multi-model router.',
-  'claude-sonnet-55': 'Sonnet 5.5 is the upgraded production workhorse across software engineering teams at $2/$10 with $0.10/1M cache reads. Delivering ~81.3% on SWE-bench Pro/Verified setups within a 1M context window, it resolves the vast majority of daily repository tasks without requiring complex AST chunking.',
-  'claude-haiku-55': 'Haiku 5.5 introduces a dramatic 90% price cut down to $0.10/$0.50 (≤100K input; $0.50/$2.50 >100K) and $0.01/1M cache reads. It is built for semantic routing, test failure parsing, git commit generation, and ultra-low-latency terminal CLI classification.',
-  'gpt-62-astra': 'GPT-6.2 Astra is OpenAI\'s latest flagship for computer use, multi-file coding, and Responses API background mode, cutting rates 20% from GPT-6 Astra ($10/$50) to $8/$40 with $0.40 cache reads. Watch the 272K token threshold where long-context scaling multipliers apply.',
-  'gpt-62-sol': 'GPT-6.2 Sol slashes the previous $4/$20 Sol tier in half to $2/$10 ($0.10 cache read), directly matching Claude Sonnet 5.5. It supports OpenAI\'s Background Mode for 30%–40% completion-window savings and excels at strict JSON schema tool calls.',
-  'gpt-61-terra': 'GPT-6.1 Terra drops to $1/$5 ($0.05 cache read), offering strong visual reasoning and structured code synthesis at half the cost of GPT-5.6 Terra. Batch API processing drops it further to $0.50/$2.50.',
-  'gpt-6-luna': 'At $0.10 input and $0.50 output ($0.01 cache read), GPT-6 Luna is 50% cheaper than GPT-5.6 Luna. It is inexpensive enough to run continuously on background pull-request reviews, syntax linting, and unit-test drafting.',
-  'gemini-4-carbon': 'Gemini 4 Carbon is Google\'s flagship heavy-reasoning model for deep coding, debugging, and cyber-defense workflows. Standard pricing ($4/$20, $0.20 cache read) took effect on December 1, 2026 after the $2/$10 introductory period ended November 30.',
-  'gemini-4-neon': 'Gemini 4 Neon ($3/$15, $0.15 cache read) sits between Hydrogen and Carbon in the Gemini 4 lineup, tuned for complex scientific reasoning and multi-file engineering with native multimodal inputs.',
-  'gemini-4-hydrogen': 'Gemini 4 Hydrogen ($1.50/$7.50, $0.075 cache read) is Google\'s speed-first Gemini 4 workhorse available on both Free and Paid tiers, featuring a 1M context window and adjustable thinking budgets.',
-  'gemini-38-flash': 'Gemini 3.8 Flash remains a fast, cost-effective agent engine at its $0.75/$3.75 introductory rate through December 31, 2026 (stepping up to $1.50/$7.50 on January 1, 2027).',
-  'deepseek-v41-flash': 'DeepSeek V4.1 Flash offers industry-leading token economics at $0.15 input / $0.60 output, 384K max output, and a $0.003 cache read rate. Remember that weekday peak hours (01:00-04:00 and 06:00-10:00 UTC) double rates.',
-  'deepseek-v4-pro': 'DeepSeek V4 Pro ($0.66/$1.98 off-peak, $0.022 cache read) provides deep reasoning and a massive 384K maximum output buffer, well-suited for full-repo synthesis and long-form technical documentation.'
+  'claude-fable-52': 'Fable 5.2 is Anthropic\'s top-tier autonomous reasoning model at $8/$40 with an aggressive 0.025x cache-read multiplier ($0.20/1M — a 97.5% discount on repeated context). With 128K max output and 65.8% (±2.8%) on Terminal-Bench 4.1, it is engineered for long-horizon architectural orchestration where repeated prefix reads dominate input volume.',
+  'claude-opus-56': 'Released December 21, 2026, Claude Opus 5.6 holds the top general-API spot on Terminal-Bench 4.1 at 70.3% (±2.3%) while keeping the $4/$20 price point ($0.20/1M cache reads). It adds upgraded spatial/3D reasoning and faster tool execution, making it the premier escalation brain behind Sonnet 5.6.',
+  'claude-sonnet-56': 'Released December 21, 2026, Claude Sonnet 5.6 delivers 69.4% (±2.7%) on Terminal-Bench 4.1 — statistically tied with Opus 5.6 and ahead of $8/$40 flagships — at just $2/$10 ($0.10/1M cache reads). For most software engineering teams, Sonnet 5.6 is the strongest cost-adjusted default workhorse of late 2026.',
+  'claude-haiku-55': 'Haiku 5.5 brings Anthropic\'s 1M context down to $0.10/$0.50 (≤100K input; $0.50/$2.50 >100K) with $0.01/1M cache reads. Scoring 40.0% on Terminal-Bench 4.1, it significantly outperforms GPT-6 Luna (15.2%) on agentic CLI tasks while staying ideal for semantic routing, extraction, and triage.',
+  'gpt-63-astra': 'Released December 11, 2026, GPT-6.3 Astra is OpenAI\'s latest flagship ($8/$40, $0.40 cache read, 1.05M context, 128K max output), scoring 68.2% (±2.1%) on Terminal-Bench 4.1 with native audio/video input and persistent reasoning in the Responses API. Watch the 272K input threshold where whole-request pricing jumps to $16/$60.',
+  'gpt-62-sol': 'GPT-6.2 Sol sits at $2/$10 ($0.10 cache read) with 61.5% (±2.8%) on Terminal-Bench 4.1, directly competing with Claude Sonnet 5.6. It excels at strict JSON schema tool calls and supports Batch API 50% discounts ($1/$5).',
+  'gpt-61-terra': 'GPT-6.1 Terra ($1/$5, $0.05 cache read) provides visual reasoning, computer-use precision, and structured synthesis at half the unit price of $2/$10 models. Batch API processing drops it to $0.50/$2.50.',
+  'gpt-6-luna': 'At $0.10 input and $0.50 output ($0.01 cache read), GPT-6 Luna is built for high-volume linting, classification, and background PR hygiene. Its 15.2% Terminal-Bench 4.1 score confirms it should handle deterministic single-step tasks rather than open-ended multi-turn debugging.',
+  'gemini-4-carbon': 'Gemini 4 Carbon ($4/$20 standard since Dec 1, 2026; $0.20 implicit cache read) is Google DeepMind\'s heavy-reasoning flagship at 64.5% (±3.2%) on Terminal-Bench 4.1. Note that Gemini 4 Argon requests have routed here since Dec 15, and 1.25x implicit cache write billing begins Jan 12, 2027.',
+  'gemini-4-neon': 'Gemini 4 Neon ($3/$15, $0.15 implicit cache read) scores 61.2% (±2.8%) on Terminal-Bench 4.1, bridging Gemini Helium and Carbon for scientific reasoning and multi-file engineering with native multimodal inputs.',
+  'gemini-helium': 'Released December 18, 2026, Gemini Helium ($1.50/$7.50, $0.075 cache read) succeeds Gemini 4 Hydrogen at the exact same unit rate while using ~40% fewer output tokens and scoring 60.6% (±3.4%) on Terminal-Bench 4.1 (up from Hydrogen\'s 56.4%). It also introduces a minimal thinking mode for low-latency parallel subagents.',
+  'gemini-4-hydrogen': 'Gemini 4 Hydrogen ($1.50/$7.50, $0.075 cache read) scores 56.4% on Terminal-Bench 4.1 with a uniform 1M context window. New deployments should evaluate its Dec 18 successor, Gemini Helium, which delivers higher accuracy and ~40% lower output token volume at identical pricing.',
+  'gemini-38-flash': 'Gemini 3.8 Flash remains popular for workloads requiring explicit Context Caching with guaranteed TTL. Its $0.75/$3.75 introductory rate expires December 31, 2026 — doubling to $1.50/$7.50 ($0.15 cache read) on January 1, 2027, making Gemini Helium an immediate upgrade candidate.',
+  'deepseek-v41-flash': 'DeepSeek V4.1 Flash (V4.1-Flash-1214, $0.15/$0.60 off-peak, $0.003 cache hit) is the standout budget disruptor of late 2026, scoring 57.0% (±3.6%) on Terminal-Bench 4.1 — matching $1.50/$7.50 models at 1/10th the price. Weekday peak hours (01:00–04:00, 06:00–10:00 UTC) double rates to $0.30/$1.20.',
+  'deepseek-v4-pro': 'DeepSeek V4 Pro ($0.66/$1.98 off-peak, $0.022 cache hit) provides deep reasoning and a 384K maximum output buffer, well-suited for full-repo synthesis and long-form technical documentation outside UTC peak hours.'
 };
 
 /* Pair-specific engineering trade-offs */
 const PAIR_ENGINEERING_NOTES = {
-  'claude-fable-52-vs-gpt-62-astra': 'Both late-2026 flagships share an identical $8/$40 headline rate and $0.40/1M cache read rate. Fable 5.2 leads on SWE-bench Pro coding evaluations (93.3%) and 128K single-pass output, whereas GPT-6.2 Astra counters with native computer-use workflows and 30%–40% background-mode completion discounts.',
-  'claude-sonnet-55-vs-gpt-62-sol': 'The $2/$10 production workhorse showdown: both Sonnet 5.5 and GPT-6.2 Sol now sit at the exact same $2/$10 list rate and $0.10 cache read rate. Sonnet 5.5 holds the edge on repository-wide refactoring (81.3% SWE-bench tier), while GPT-6.2 Sol offers native Responses API background windows.',
-  'claude-opus-55-vs-gemini-4-carbon': 'Heavy-reasoning duel: Opus 5.5 ($4/$20 standard) vs Gemini 4 Carbon ($4/$20 standard effective Dec 1, 2026). Both now sit at the exact same headline tier for deep debugging and multi-step planning. Gemini 4 Carbon leads on native multimodal diagram parsing and hourly cache flexibility, while Opus 5.5 brings always-on adaptive thinking.',
-  'gemini-4-hydrogen-vs-gpt-61-terra': 'Balanced mid-tier speed: Gemini 4 Hydrogen ($1.50/$7.50) vs GPT-6.1 Terra ($1/$5). Terra is 33% cheaper on raw token unit price, while Hydrogen offers a unified 1M context window without the 272K long-context surcharge.',
-  'gpt-6-luna-vs-claude-haiku-55': 'Two ultra-budget champions tied at $0.10/$0.50 and $0.01/1M cache reads. Note Haiku 5.5\'s 100K prompt threshold (jumping to $0.50/$2.50 >100K) versus GPT-6 Luna\'s 272K threshold, making prompt size the deciding factor for large triage pipelines.',
-  'gpt-6-luna-vs-deepseek-v41-flash': 'GPT-6 Luna ($0.10/$0.50) now undercuts even DeepSeek V4.1 Flash\'s off-peak base rate ($0.15/$0.60), though DeepSeek retains an edge on cached reads ($0.003 vs $0.01) and 384K max output.',
-  'gemini-38-flash-vs-deepseek-v41-flash': 'Gemini 3.8 Flash ($0.75/$3.75 intro through Dec 31) brings Google Cloud compliance and multimodal vision, while DeepSeek V4.1 Flash ($0.15/$0.60 off-peak) delivers rock-bottom open-weights economics.',
-  'claude-haiku-55-vs-gemini-38-flash': 'With Haiku 5.5 dropping to $0.10/$0.50 (≤100K), it is now 7.5x cheaper than Gemini 3.8 Flash ($0.75/$3.75) for short-context classification, routing, and CI guardrails.'
+  'claude-fable-52-vs-gpt-63-astra': 'Both late-2026 $8/$40 flagships share identical headline rates, yet their 200-step agent bills diverge sharply because Claude Fable 5.2 bills cache reads at 0.025x ($0.20/1M) — half of GPT-6.3 Astra\'s $0.40/1M. On Terminal-Bench 4.1, GPT-6.3 Astra edges ahead (68.2% vs 65.8%) and adds native audio/video input, but triggers $16/$60 whole-request scaling above 272K tokens.',
+  'claude-opus-56-vs-gemini-4-carbon': 'Both heavy-reasoning flagships cost $4/$20 ($0.20 cache read). Released Dec 21, Claude Opus 5.6 leads Terminal-Bench 4.1 at 70.3% (±2.3%) vs Gemini 4 Carbon\'s 64.5% (±3.2%), while Carbon offers native multimodal video/diagram understanding and free implicit cache writes until Jan 12, 2027.',
+  'claude-sonnet-56-vs-gpt-62-sol': 'The $2/$10 production workhorse showdown: both Sonnet 5.6 and GPT-6.2 Sol share identical list and cache-read rates ($2/$10, $0.10 cache), but Dec 21\'s Claude Sonnet 5.6 jumps to 69.4% (±2.7%) on Terminal-Bench 4.1 versus GPT-6.2 Sol\'s 61.5% (±2.8%).',
+  'gemini-helium-vs-gpt-61-terra': 'Fast mid-tier comparison: Gemini Helium ($1.50/$7.50, released Dec 18) vs GPT-6.1 Terra ($1/$5). Terra is 33% cheaper per raw token, but Helium\'s ~40% lower output token verbosity and flat 1M context (no 272K surcharge) frequently narrow or invert the real monthly bill.',
+  'gpt-6-luna-vs-claude-haiku-55': 'Two $0.10/$0.50 ultra-budget models ($0.01 cache read). On multi-step CLI work, Haiku 5.5 (40.0% Terminal-Bench 4.1) dramatically outclasses GPT-6 Luna (15.2%), though Haiku 5.5 jumps 5x to $0.50/$2.50 above 100K input tokens whereas Luna stays flat up to 272K.',
+  'gpt-6-luna-vs-deepseek-v41-flash': 'GPT-6 Luna ($0.10/$0.50) has a lower base rate than DeepSeek V4.1 Flash ($0.15/$0.60 off-peak), but DeepSeek delivers 57.0% on Terminal-Bench 4.1 versus Luna\'s 15.2% and cuts cache reads to $0.003/1M — making DeepSeek far cheaper per solved engineering task.',
+  'gemini-38-flash-vs-deepseek-v41-flash': 'With Gemini 3.8 Flash doubling from $0.75/$3.75 to $1.50/$7.50 on January 1, 2027, DeepSeek V4.1 Flash ($0.15/$0.60 off-peak, 57.0% Terminal-Bench 4.1) becomes 10x cheaper on raw tokens, while Gemini 3.8 Flash retains explicit TTL caching and Google Cloud compliance.',
+  'claude-haiku-55-vs-gemini-38-flash': 'Haiku 5.5 ($0.10/$0.50 ≤100K) is 7.5x cheaper than Gemini 3.8 Flash\'s Dec 31 promo ($0.75/$3.75) and 15x cheaper once 3.8 Flash steps up to $1.50/$7.50 on Jan 1, 2027.'
 };
 
 /* ------------------------------------------------------------------ math */
